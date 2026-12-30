@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07090d" />
+    <meta
+      name="description"
+      content="Glitch Diary：移动端优先的 AI 日记本，支持去年今日、Markdown 模板、热力图统计与 Milvus 语义回顾。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>GLITCH//DIARY · AI 日记本</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('ai-diary-ui');
+          var state = raw ? JSON.parse(raw).state : null;
+          var theme = state && state.theme ? state.theme : 'dark';
+          var media = window.matchMedia('(prefers-color-scheme: dark)');
+          var resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+          document.documentElement.dataset.theme = resolved;
+          if (state && state.reduceMotion) {
+            document.documentElement.dataset.reduceMotion = 'true';
+          }
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

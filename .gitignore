@@ -1,0 +1,101 @@
+# ============================================================
+# Dependencies
+# ============================================================
+node_modules/
+.pnpm-store/
+.pnpm/
+
+# ============================================================
+# Build outputs & tool caches
+# ============================================================
+dist/
+build/
+out/
+.vite/
+.vitest/
+.cache/
+.turbo/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# 明确忽略各子包的构建产物（仓库根 dist/ 规则之外的兜底）
+apps/web/dist/
+apps/api/dist/
+packages/*/dist/
+
+# Prisma Client 生成目录（由 pnpm db:generate 生成；schema、migrations、seed 需要提交）
+apps/api/prisma/generated/
+
+# ============================================================
+# Environment variables & secrets
+# ============================================================
+# 本地环境变量（含数据库密码与 APP_SECRET）绝不提交
+.env
+.env.*
+# 保留环境变量示例文件
+!.env.example
+!.env.*.example
+
+# 本地 npm/pnpm 配置可能包含 registry token
+.npmrc
+
+# 证书与私钥
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# ============================================================
+# Logs & runtime data
+# ============================================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+
+# 本地数据库 / 备份文件（项目主数据在已有 PostgreSQL 与 Milvus 容器中）
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.db
+*.dump
+backups/
+
+# 临时目录
+tmp/
+.tmp/
+
+# ============================================================
+# Tests & coverage artifacts
+# ============================================================
+coverage/
+.nyc_output/
+playwright-report/
+blob-report/
+test-results/
+.playwright/
+playwright/.cache/
+
+# ============================================================
+# IDEs & OS files
+# ============================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+*~
+*.local

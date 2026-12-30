@@ -1,0 +1,19 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@scarf/scarf': true
+  '@swc/core': true
+  esbuild: true
+  prisma: true
+  protobufjs: true
+
+minimumReleaseAgeExclude:
+  - '@uiw/codemirror-extensions-basic-setup@4.25.20'
+  - '@uiw/react-codemirror@4.25.20'
+  - katex@0.19.5
+  - lucide-react@1.97.0
+  - tsx@4.23.18

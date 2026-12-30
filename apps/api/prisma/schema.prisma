@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum IndexState {
+  pending
+  indexed
+  failed
+  skipped
+}
+
+model Entry {
+  id          String           @id @default(uuid()) @db.Uuid
+  title       String?          @db.VarChar(120)
+  content     String           @db.Text
+  entryDate   DateTime         @map("entry_date") @db.Date
+  categoryId  String           @map("category_id") @db.Uuid
+  tags        Json             @default("[]") @db.JsonB
+  wordCount   Int              @default(0) @map("word_count")
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  category    Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  indexState  EntryIndexState?
+
+  @@index([entryDate])
+  @@index([categoryId])
+  @@index([createdAt])
+  @@map("entries")
+}
+
+model EntryIndexState {
+  entryId     String     @id @map("entry_id") @db.Uuid
+  contentHash String?    @map("content_hash") @db.VarChar(64)
+  state       IndexState @default(pending)
+  attempts    Int        @default(0)
+  lastError   String?    @map("last_error") @db.Text
+  indexedAt   DateTime?  @map("indexed_at") @db.Timestamptz(3)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  entry       Entry      @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@index([state])
+  @@map("entry_index_state")
+}
+
+model Category {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      String     @unique @db.VarChar(20)
+  color     String     @db.VarChar(7)
+  isSystem  Boolean    @default(false) @map("is_system")
+  sortOrder Int        @default(0) @map("sort_order")
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  entries   Entry[]
+  templates Template[]
+
+  @@map("categories")
+}
+
+model Template {
+  id                String    @id @default(uuid()) @db.Uuid
+  name              String    @db.VarChar(50)
+  description       String?   @db.Text
+  content           String    @db.Text
+  defaultCategoryId String?   @map("default_category_id") @db.Uuid
+  isBuiltin         Boolean   @default(false) @map("is_builtin")
+  sortOrder         Int       @default(0) @map("sort_order")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  defaultCategory   Category? @relation(fields: [defaultCategoryId], references: [id], onDelete: SetNull)
+
+  @@map("templates")
+}
+
+model Setting {
+  key       String   @id @db.VarChar(100)
+  value     Json     @db.JsonB
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("settings")
+}

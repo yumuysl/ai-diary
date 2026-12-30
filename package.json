@@ -1,0 +1,33 @@
+{
+  "name": "ai-diary",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter @ai-diary/shared build && pnpm --filter @ai-diary/api-client build",
+    "dev": "pnpm build:packages && pnpm --parallel --filter @ai-diary/api --filter @ai-diary/web dev",
+    "dev:api": "pnpm --filter @ai-diary/api dev",
+    "dev:web": "pnpm --filter @ai-diary/web dev",
+    "build": "pnpm build:packages && pnpm --filter @ai-diary/api build && pnpm --filter @ai-diary/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @ai-diary/api prisma:generate",
+    "db:migrate": "pnpm --filter @ai-diary/api prisma:migrate",
+    "db:deploy": "pnpm --filter @ai-diary/api prisma:deploy",
+    "db:seed": "pnpm --filter @ai-diary/api prisma:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "concurrently": "10.1.0",
+    "eslint": "9.39.4",
+    "globals": "17.15.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0"
+  }
+}
